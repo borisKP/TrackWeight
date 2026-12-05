@@ -15,11 +15,16 @@ struct TrackWeightApp: App {
         WindowGroup {
             ContentView()
                 .environmentObject(LocalizationManager.shared)
+                .environmentObject(WeightUnitManager.shared)
+                // RTL 语言（如阿拉伯语）自动镜像布局
+                .environment(\.layoutDirection, LocalizationManager.shared.isRTL ? .rightToLeft : .leftToRight)
         }
+        .windowResizability(.contentSize)
         // 关于窗口——支持本地化，署名翻译者
-        Window("TrackWeight", id: "about") {
+        Window(LocalizationManager.shared.t("common.about"), id: "about") {
             AboutView()
                 .environmentObject(LocalizationManager.shared)
+                .environment(\.layoutDirection, LocalizationManager.shared.isRTL ? .rightToLeft : .leftToRight)
         }
         .windowResizability(.contentSize)
         .commands {
@@ -79,12 +84,31 @@ struct AboutView: View {
             VStack(alignment: .leading, spacing: 14) {
                 AboutRow(title: loc.t("common.version"), value: version)
                 Divider()
-                AboutRow(title: loc.t("common.translator"), value: "aibanana")
+
+                // 翻译者：署名 aibanana，标注 AI 翻译
+                VStack(alignment: .leading, spacing: 4) {
+                    AboutRow(title: loc.t("common.translator"), value: "aibanana")
+                    Text(loc.t("common.translatorNote"))
+                        .font(.system(size: 11))
+                        .foregroundColor(.secondary)
+                }
                 Divider()
 
+                // 原项目
                 Link(destination: URL(string: "https://github.com/KrishKrosh/TrackWeight")!) {
                     HStack {
                         Text(loc.t("common.originalProject"))
+                        Spacer()
+                        Image(systemName: "arrow.up.right.square")
+                    }
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundColor(.accentColor)
+                }
+
+                // 本地化 Fork
+                Link(destination: URL(string: "https://github.com/borisKP/TrackWeight")!) {
+                    HStack {
+                        Text(loc.t("common.forkProject"))
                         Spacer()
                         Image(systemName: "arrow.up.right.square")
                     }

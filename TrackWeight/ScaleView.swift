@@ -7,6 +7,7 @@ import SwiftUI
 
 struct ScaleView: View {
     @EnvironmentObject private var loc: LocalizationManager
+    @EnvironmentObject private var units: WeightUnitManager
     @StateObject private var viewModel = ScaleViewModel()
     @State private var scaleCompression: CGFloat = 0
     @State private var displayShake = false
@@ -27,7 +28,7 @@ struct ScaleView: View {
 //                    )
 //                    .ignoresSafeArea()
                 
-                VStack(spacing: geometry.size.height * 0.06) {
+                VStack(spacing: geometry.size.height * 0.05) {
                     // Title with subtitle directly underneath
                     VStack(spacing: 8) {
                         Text(loc.t("scale.title"))
@@ -50,16 +51,21 @@ struct ScaleView: View {
                             .opacity(viewModel.hasTouch ? 0 : 1)
                             .animation(.easeInOut(duration: 0.5), value: viewModel.hasTouch)
                     }
-                    .frame(height: max(geometry.size.height * 0.15, 80)) // Fixed height for title + subtitle
-                    .frame(maxWidth: .infinity) // Ensure full width for centering
-                    
-                    Spacer()
+                    .frame(minHeight: 60) // 标题区不再占据过多顶部空间
+                    .frame(maxWidth: .infinity)
+
+                    // 警告：标题下方、电子秤上方，字体加大、位置下移
+                    WarningBanner(text: loc.t("warning.maxWeight"))
+                        .frame(maxWidth: .infinity)
+
+                    Spacer(minLength: 8)
                     
                     // Cartoon Digital Scale - responsive size
                     HStack {
                         Spacer()
                         CartoonScaleView(
                             weight: viewModel.currentWeight,
+                            unit: units.unit,
                             hasTouch: viewModel.hasTouch,
                             compression: $scaleCompression,
                             displayShake: $displayShake,
@@ -68,10 +74,10 @@ struct ScaleView: View {
                         Spacer()
                     }
                     
-                    Spacer()
+                    Spacer(minLength: 8)
                     
-                    // Fixed container for button to prevent jumping
-                    VStack(spacing: 10) {
+                    // Fixed container for button to prevent jumping —— 上移，避免贴底
+                    VStack(spacing: 8) {
                         if viewModel.hasTouch {
                             Text(loc.t("scale.pressSpace"))
                                 .font(.system(size: min(max(geometry.size.width * 0.018, 12), 16), weight: .medium))
@@ -106,8 +112,8 @@ struct ScaleView: View {
                         .scaleEffect(viewModel.hasTouch ? 1 : 0.8)
                         .animation(.spring(response: 0.4, dampingFraction: 0.8), value: viewModel.hasTouch)
                     }
-                    .frame(height: min(max(geometry.size.height * 0.15, 80), 100)) // Fixed space for button + instruction
-                    .frame(maxWidth: .infinity) // Ensure full width for centering
+                    .frame(maxWidth: .infinity)
+                    .padding(.bottom, 12) // 归零按钮整体上移
                 }
                 .padding(.horizontal, max(geometry.size.width * 0.05, 20))
                 .padding(.vertical, max(geometry.size.height * 0.03, 20))
@@ -152,6 +158,7 @@ struct ScaleView: View {
 struct CartoonScaleView: View {
     @EnvironmentObject private var loc: LocalizationManager
     let weight: Float
+    let unit: WeightUnit
     let hasTouch: Bool
     @Binding var compression: CGFloat
     @Binding var displayShake: Bool
@@ -208,15 +215,11 @@ struct CartoonScaleView: View {
                 
                 // Weight display
                 VStack(spacing: 2) {
-                    Text(String(format: "%.1f", weight))
-                        .font(.system(size: 32 * scaleFactor, weight: .bold, design: .monospaced))
+                    Text(unit.format(grams: weight, loc: loc))
+                        .font(.system(size: 28 * scaleFactor, weight: .bold, design: .monospaced))
                         .foregroundStyle(.white)
                         .shadow(color: .teal, radius: hasTouch ? 2 : 0)
                         .animation(.easeInOut(duration: 0.2), value: weight)
-                    
-                    Text(loc.t("common.grams"))
-                        .font(.system(size: 12 * scaleFactor, weight: .medium))
-                        .foregroundStyle(.white.opacity(0.8))
                 }
                 .offset(y: -10)
                 

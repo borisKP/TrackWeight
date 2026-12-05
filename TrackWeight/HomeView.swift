@@ -102,6 +102,10 @@ struct HomeView: View {
                                 )
                         )
                         .frame(maxWidth: 500)
+
+                        // 最大重量警告
+                        WarningBanner(text: loc.t("warning.maxWeight"))
+                            .frame(maxWidth: 500)
                     }
 
                     // Begin button

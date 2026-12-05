@@ -7,10 +7,15 @@ import SwiftUI
 
 struct TrackWeightView: View {
     @EnvironmentObject private var loc: LocalizationManager
+    @EnvironmentObject private var units: WeightUnitManager
     @StateObject private var viewModel = WeighingViewModel()
 
     var body: some View {
-        VStack(spacing: 30) {
+        VStack(spacing: 20) {
+            // 引导模式警告：左右居中、宽度贴合文字，不用铺满窗口的宽黄框
+            WarningBanner(text: loc.t("warning.maxWeight"))
+                .frame(maxWidth: .infinity)
+                .padding(.top, 8)
             switch viewModel.state {
             case .welcome:
                 WelcomeView {
@@ -207,6 +212,7 @@ struct InstructionView: View {
 
 struct WeighingView: View {
     @EnvironmentObject private var loc: LocalizationManager
+    @EnvironmentObject private var units: WeightUnitManager
     let currentPressure: Float
     let isStabilizing: Bool
     let stabilityProgress: Float
@@ -218,14 +224,11 @@ struct WeighingView: View {
                 .foregroundStyle(.primary)
 
             VStack(spacing: 10) {
-                Text(String(format: "%.1f", currentPressure))
-                    .font(.system(size: 64, weight: .bold, design: .monospaced))
+                Text(units.unit.format(grams: currentPressure, loc: loc))
+                    .font(.system(size: 54, weight: .bold, design: .monospaced))
                     .foregroundStyle(.blue)
+                    .minimumScaleFactor(0.7)
                     .animation(.easeInOut(duration: 0.2), value: currentPressure)
-
-                Text(loc.t("common.grams"))
-                    .font(.system(size: 20, weight: .medium))
-                    .foregroundStyle(.secondary)
             }
 
             VStack(spacing: 12) {
@@ -278,6 +281,7 @@ struct WeighingView: View {
 
 struct ResultView: View {
     @EnvironmentObject private var loc: LocalizationManager
+    @EnvironmentObject private var units: WeightUnitManager
     let weight: Float
     let onRestart: () -> Void
 
@@ -292,13 +296,10 @@ struct ResultView: View {
                 .foregroundStyle(.secondary)
 
             VStack(spacing: 5) {
-                Text(String(format: "%.1f", weight))
-                    .font(.system(size: 56, weight: .bold, design: .monospaced))
+                Text(units.unit.format(grams: weight, loc: loc))
+                    .font(.system(size: 46, weight: .bold, design: .monospaced))
                     .foregroundStyle(.primary)
-
-                Text(loc.t("common.grams"))
-                    .font(.system(size: 18, weight: .medium))
-                    .foregroundStyle(.secondary)
+                    .minimumScaleFactor(0.7)
             }
 
             Button(action: onRestart) {
