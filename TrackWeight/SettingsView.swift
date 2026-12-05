@@ -7,40 +7,68 @@ import OpenMultitouchSupport
 import SwiftUI
 
 struct SettingsView: View {
+    @EnvironmentObject private var loc: LocalizationManager
     @StateObject private var viewModel = ContentViewModel()
     @State private var showDebugView = false
-    
+
     var body: some View {
         VStack(spacing: 0) {
             // Minimal Header
-            Text("Settings")
+            Text(loc.t("common.settings"))
                 .font(.title)
                 .fontWeight(.medium)
                 .padding(.top, 32)
                 .padding(.bottom, 32)
-            
+
             // Settings Cards
             VStack(spacing: 20) {
+                // Language Card —— 多语言切换入口
+                SettingsCard {
+                    VStack(alignment: .leading, spacing: 12) {
+                        HStack(spacing: 10) {
+                            Image(systemName: "globe")
+                                .font(.headline)
+                                .foregroundColor(.accentColor)
+                            Text(loc.t("common.language"))
+                                .font(.headline)
+                                .fontWeight(.medium)
+                            Spacer()
+                        }
+
+                        Picker("", selection: $loc.language) {
+                            ForEach(AppLanguage.allCases) { lang in
+                                Text(lang.displayName).tag(lang)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                        .labelsHidden()
+
+                        Text(loc.t("settings.languageHint"))
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                    }
+                }
+
                 // Device Card
                 SettingsCard {
                     VStack(spacing: 20) {
                         // Status Row
                         HStack {
                             HStack(spacing: 12) {
-                                Text("Trackpad")
+                                Text(loc.t("settings.trackpad"))
                                     .font(.headline)
                                     .fontWeight(.medium)
                             }
-                            
+
                             Spacer()
-                            
+
                             if !viewModel.availableDevices.isEmpty {
-                                Text("\(viewModel.availableDevices.count) device\(viewModel.availableDevices.count == 1 ? "" : "s")")
+                                Text(loc.t("settings.devices", viewModel.availableDevices.count))
                                     .font(.caption)
                                     .foregroundColor(.secondary)
                             }
                         }
-                        
+
                         // Device Selector
                         if !viewModel.availableDevices.isEmpty {
                             HStack {
@@ -58,36 +86,36 @@ struct SettingsView: View {
                                     }
                                 }
                                 .pickerStyle(MenuPickerStyle())
-                                
+
                                 Spacer()
                             }
                         } else {
                             HStack {
-                                Text("No devices available")
+                                Text(loc.t("settings.noDevices"))
                                     .foregroundColor(.secondary)
                                 Spacer()
                             }
                         }
                     }
                 }
-                
+
                 // Debug Card
                 SettingsCard {
                     Button(action: { showDebugView = true }) {
                         HStack(spacing: 16) {
                             VStack(alignment: .leading, spacing: 4) {
-                                Text("Debug Console")
+                                Text(loc.t("settings.debugConsole"))
                                     .font(.headline)
                                     .fontWeight(.medium)
                                     .foregroundColor(.primary)
-                                
-                                Text("Raw touch data & diagnostics")
+
+                                Text(loc.t("settings.debugDesc"))
                                     .font(.caption)
                                     .foregroundColor(.secondary)
                             }
-                            
+
                             Spacer()
-                            
+
                             Image(systemName: "chevron.right")
                                 .font(.caption)
                                 .fontWeight(.medium)
@@ -100,7 +128,7 @@ struct SettingsView: View {
             }
             .frame(maxWidth: 480)
             .padding(.horizontal, 40)
-            
+
             Spacer()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -108,6 +136,7 @@ struct SettingsView: View {
         .sheet(isPresented: $showDebugView) {
             DebugView()
                 .frame(minWidth: 700, minHeight: 500)
+                .environmentObject(loc)
         }
         .onAppear {
             viewModel.loadDevices()
@@ -117,11 +146,11 @@ struct SettingsView: View {
 
 struct SettingsCard<Content: View>: View {
     let content: Content
-    
+
     init(@ViewBuilder content: () -> Content) {
         self.content = content()
     }
-    
+
     var body: some View {
         VStack {
             content
@@ -141,7 +170,3 @@ struct CardButtonStyle: ButtonStyle {
             .animation(.easeInOut(duration: 0.1), value: configuration.isPressed)
     }
 }
-
-#Preview {
-    SettingsView()
-} 

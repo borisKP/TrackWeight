@@ -9,6 +9,7 @@ import OpenMultitouchSupport
 import SwiftUI
 
 struct DebugView: View {
+    @EnvironmentObject private var loc: LocalizationManager
     @StateObject var viewModel = ContentViewModel()
     @Environment(\.dismiss) private var dismiss
 
@@ -16,7 +17,7 @@ struct DebugView: View {
         VStack {
             // Header with close button
             HStack {
-                Text("Debug Console")
+                Text(loc.t("debug.title"))
                     .font(.title2)
                     .fontWeight(.semibold)
                 
@@ -30,16 +31,16 @@ struct DebugView: View {
                         .foregroundColor(.secondary)
                 }
                 .buttonStyle(PlainButtonStyle())
-                .help("Close Debug Console")
+                .help(loc.t("debug.close"))
             }
             .padding(.bottom)
 
             // Device Selector
             if !viewModel.availableDevices.isEmpty {
                 VStack(alignment: .leading) {
-                    Text("Trackpad Device:")
+                    Text(loc.t("debug.trackpadDevice"))
                         .font(.headline)
-                    Picker("Select Device", selection: Binding(
+                    Picker(loc.t("debug.selectDevice"), selection: Binding(
                         get: { viewModel.selectedDevice },
                         set: { device in
                             if let device = device {
@@ -61,13 +62,13 @@ struct DebugView: View {
                 Button {
                     viewModel.stop()
                 } label: {
-                    Text("Stop")
+                    Text(loc.t("common.stop"))
                 }
             } else {
                 Button {
                     viewModel.start()
                 } label: {
-                    Text("Start")
+                    Text(loc.t("common.start"))
                 }
             }
             Canvas { context, size in

@@ -6,6 +6,7 @@
 import SwiftUI
 
 struct ScaleView: View {
+    @EnvironmentObject private var loc: LocalizationManager
     @StateObject private var viewModel = ScaleViewModel()
     @State private var scaleCompression: CGFloat = 0
     @State private var displayShake = false
@@ -29,7 +30,7 @@ struct ScaleView: View {
                 VStack(spacing: geometry.size.height * 0.06) {
                     // Title with subtitle directly underneath
                     VStack(spacing: 8) {
-                        Text("Track Weight")
+                        Text(loc.t("scale.title"))
                             .font(.system(size: min(max(geometry.size.width * 0.05, 24), 42), weight: .bold, design: .rounded))
                             .foregroundStyle(
                                 LinearGradient(
@@ -41,7 +42,7 @@ struct ScaleView: View {
                             .minimumScaleFactor(0.7)
                             .lineLimit(1)
                         
-                        Text("Place your finger on the trackpad to begin")
+                        Text(loc.t("scale.placeFinger"))
                             .font(.system(size: min(max(geometry.size.width * 0.022, 14), 18), weight: .medium))
                             .foregroundStyle(.gray)
                             .multilineTextAlignment(.center)
@@ -72,7 +73,7 @@ struct ScaleView: View {
                     // Fixed container for button to prevent jumping
                     VStack(spacing: 10) {
                         if viewModel.hasTouch {
-                            Text("Press spacebar or click to zero")
+                            Text(loc.t("scale.pressSpace"))
                                 .font(.system(size: min(max(geometry.size.width * 0.018, 12), 16), weight: .medium))
                                 .foregroundStyle(.gray)
                         }
@@ -83,7 +84,7 @@ struct ScaleView: View {
                             HStack(spacing: 8) {
                                 Image(systemName: "arrow.clockwise")
                                     .font(.system(size: min(max(geometry.size.width * 0.02, 14), 18), weight: .semibold))
-                                Text("Zero Scale")
+                                Text(loc.t("scale.zero"))
                                     .font(.system(size: min(max(geometry.size.width * 0.02, 14), 18), weight: .semibold))
                             }
                             .foregroundStyle(.white)
@@ -149,6 +150,7 @@ struct ScaleView: View {
 }
 
 struct CartoonScaleView: View {
+    @EnvironmentObject private var loc: LocalizationManager
     let weight: Float
     let hasTouch: Bool
     @Binding var compression: CGFloat
@@ -212,7 +214,7 @@ struct CartoonScaleView: View {
                         .shadow(color: .teal, radius: hasTouch ? 2 : 0)
                         .animation(.easeInOut(duration: 0.2), value: weight)
                     
-                    Text("grams")
+                    Text(loc.t("common.grams"))
                         .font(.system(size: 12 * scaleFactor, weight: .medium))
                         .foregroundStyle(.white.opacity(0.8))
                 }

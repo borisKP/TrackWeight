@@ -6,18 +6,19 @@
 import SwiftUI
 
 struct HomeView: View {
+    @EnvironmentObject private var loc: LocalizationManager
     let onBegin: () -> Void
-    
+
     var body: some View {
         VStack(spacing: 40) {
             Spacer()
-            
+
             // Title section
             VStack(spacing: 15) {
                 Image(systemName: "scalemass")
                     .font(.system(size: 80, weight: .ultraLight))
                     .foregroundStyle(Color.blue)
-                
+
                 Text("TrackWeight")
                     .font(.system(size: 48, weight: .bold, design: .rounded))
                     .foregroundStyle(
@@ -28,33 +29,35 @@ struct HomeView: View {
                         )
                     )
             }
-            
+
             // Description section
             VStack(spacing: 20) {
-                Text("Transform your MacBook trackpad into a precision scale using Apple's private MultitouchSupport framework to read pressure values with gram-level accuracy.")
-                    .font(.system(size: 18, weight: .medium))
+                // 拆分为主句 + 说明句，并强制多行布局，避免长文本被截断
+                Text(loc.t("home.tagline"))
+                    .font(.system(size: 20, weight: .semibold, design: .rounded))
                     .foregroundStyle(Color.primary)
                     .multilineTextAlignment(.center)
-                    .frame(maxWidth: 550)
-                
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: 560)
+
                 // Limitations section
                 VStack(spacing: 12) {
-                    Text("Important Limitations")
+                    Text(loc.t("home.importantLimitations"))
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundStyle(Color.orange)
-                    
+
                     VStack(spacing: 8) {
                         LimitationRow(
                             icon: "hand.point.up.left",
-                            text: "Requires finger contact for capacitive detection"
+                            text: loc.t("home.limit1")
                         )
                         LimitationRow(
                             icon: "chart.line.downtrend.xyaxis",
-                            text: "May experience pressure drift when placing objects"
+                            text: loc.t("home.limit2")
                         )
                         LimitationRow(
                             icon: "cube.fill",
-                            text: "Metal/magnetic objects may not work"
+                            text: loc.t("home.limit3")
                         )
                     }
                 }
@@ -70,13 +73,13 @@ struct HomeView: View {
                 )
                 .frame(maxWidth: 500)
             }
-            
+
             Spacer()
-            
+
             // Begin button
             Button(action: onBegin) {
                 HStack(spacing: 10) {
-                    Text("Begin")
+                    Text(loc.t("common.begin"))
                         .font(.system(size: 18, weight: .semibold))
                     Image(systemName: "arrow.right")
                         .font(.system(size: 16, weight: .semibold))
@@ -96,8 +99,6 @@ struct HomeView: View {
                 )
             }
             .buttonStyle(.plain)
-            .scaleEffect(1.0)
-            .animation(.spring(response: 0.3, dampingFraction: 0.8), value: true)
             .padding(.vertical, 10)
 
             Spacer()
@@ -110,24 +111,20 @@ struct HomeView: View {
 struct LimitationRow: View {
     let icon: String
     let text: String
-    
+
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: icon)
                 .font(.system(size: 14, weight: .medium))
                 .foregroundStyle(Color.orange)
                 .frame(width: 20)
-            
+
             Text(text)
                 .font(.system(size: 14, weight: .medium))
                 .foregroundStyle(Color.secondary)
                 .multilineTextAlignment(.leading)
-            
+
             Spacer()
         }
     }
-}
-
-#Preview {
-    HomeView(onBegin: {})
 }

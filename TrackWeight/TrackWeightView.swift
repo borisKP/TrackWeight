@@ -6,8 +6,9 @@
 import SwiftUI
 
 struct TrackWeightView: View {
+    @EnvironmentObject private var loc: LocalizationManager
     @StateObject private var viewModel = WeighingViewModel()
-    
+
     var body: some View {
         VStack(spacing: 30) {
             switch viewModel.state {
@@ -15,28 +16,28 @@ struct TrackWeightView: View {
                 WelcomeView {
                     viewModel.startWeighing()
                 }
-                
+
             case .waitingForFinger:
                 FingerTimerView(
                     progress: viewModel.fingerTimer,
                     hasDetectedFinger: viewModel.fingerTimer > 0
                 )
-                
+
             case .waitingForItem:
                 InstructionView(
-                    title: "Place your item",
-                    subtitle: "While maintaining contact with the trackpad, gently place your item. Use as little pressure as possible with your reference finger.",
-                    disclaimer: "Keep your finger still and apply minimal pressure",
+                    title: loc.t("guided.placeItem"),
+                    subtitle: loc.t("guided.placeItemSub"),
+                    disclaimer: loc.t("guided.minPressure"),
                     icon: "cube.box"
                 )
-                
+
             case .weighing:
                 WeighingView(
                     currentPressure: viewModel.currentPressure,
                     isStabilizing: viewModel.isStabilizing,
                     stabilityProgress: viewModel.stabilityProgress
                 )
-                
+
             case .result(let weight):
                 ResultView(weight: weight) {
                     viewModel.restart()
@@ -50,27 +51,29 @@ struct TrackWeightView: View {
 }
 
 struct WelcomeView: View {
+    @EnvironmentObject private var loc: LocalizationManager
     let onStart: () -> Void
-    
+
     var body: some View {
         VStack(spacing: 25) {
             Image(systemName: "scalemass")
                 .font(.system(size: 80, weight: .ultraLight))
                 .foregroundStyle(.primary)
-            
+
             Text("TrackWeight")
                 .font(.system(size: 36, weight: .bold, design: .rounded))
                 .foregroundStyle(.primary)
-            
-            Text("Turn your trackpad into a precision scale. Place objects and get their weight in grams.")
+
+            Text(loc.t("guided.welcomeDesc"))
                 .font(.system(size: 16, weight: .medium))
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: 400)
-            
+
             VStack(spacing: 15) {
                 Button(action: onStart) {
-                    Text("Begin")
+                    Text(loc.t("common.begin"))
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundStyle(.white)
                         .frame(width: 120, height: 40)
@@ -86,43 +89,46 @@ struct WelcomeView: View {
 }
 
 struct FingerTimerView: View {
+    @EnvironmentObject private var loc: LocalizationManager
     let progress: Float
     let hasDetectedFinger: Bool
-    
+
     var body: some View {
         VStack(spacing: 30) {
             Image(systemName: "hand.point.up.left")
                 .font(.system(size: 60, weight: .light))
                 .foregroundStyle(.blue)
-            
-            Text("Hold your finger steady")
+
+            Text(loc.t("guided.holdSteady"))
                 .font(.system(size: 28, weight: .bold, design: .rounded))
                 .foregroundStyle(.primary)
-            
+
             VStack(spacing: 8) {
-                Text("Keep your finger on the trackpad for 3 seconds")
+                Text(loc.t("guided.keepThreeSeconds"))
                     .font(.system(size: 16, weight: .medium))
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: 300)
-                
-                Text("This establishes your baseline pressure")
+
+                Text(loc.t("guided.baseline"))
                     .font(.system(size: 14, weight: .medium))
                     .foregroundStyle(.tertiary)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: 300)
             }
-            
+
             // Bubble filling animation
             ZStack {
                 Circle()
                     .stroke(.blue.opacity(0.3), lineWidth: 4)
                     .frame(width: 100, height: 100)
-                
+
                 Circle()
                     .fill(.blue.opacity(0.2))
                     .frame(width: 100, height: 100)
-                
+
                 if hasDetectedFinger {
                     Circle()
                         .trim(from: 0, to: CGFloat(progress))
@@ -130,7 +136,7 @@ struct FingerTimerView: View {
                         .frame(width: 100, height: 100)
                         .rotationEffect(.degrees(-90))
                         .animation(.linear(duration: 0.1), value: progress)
-                    
+
                     // Gentle bubble effect
                     Circle()
                         .fill(
@@ -143,7 +149,7 @@ struct FingerTimerView: View {
                         )
                         .frame(width: CGFloat(progress) * 80 + 20, height: CGFloat(progress) * 80 + 20)
                         .animation(.easeInOut(duration: 0.2), value: progress)
-                    
+
                     Text("\(Int((1 - progress) * 3) + 1)")
                         .font(.system(size: 24, weight: .bold, design: .monospaced))
                         .foregroundStyle(.blue)
@@ -160,36 +166,38 @@ struct InstructionView: View {
     let subtitle: String
     let disclaimer: String?
     let icon: String
-    
+
     init(title: String, subtitle: String, disclaimer: String? = nil, icon: String) {
         self.title = title
         self.subtitle = subtitle
         self.disclaimer = disclaimer
         self.icon = icon
     }
-    
+
     var body: some View {
         VStack(spacing: 20) {
             Image(systemName: icon)
                 .font(.system(size: 60, weight: .light))
                 .foregroundStyle(.blue)
-            
+
             Text(title)
                 .font(.system(size: 28, weight: .bold, design: .rounded))
                 .foregroundStyle(.primary)
-            
+
             VStack(spacing: 10) {
                 Text(subtitle)
                     .font(.system(size: 16, weight: .medium))
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: 350)
-                
+
                 if let disclaimer = disclaimer {
                     Text(disclaimer)
                         .font(.system(size: 14, weight: .medium))
                         .foregroundStyle(.orange)
                         .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: 300)
                 }
             }
@@ -198,63 +206,66 @@ struct InstructionView: View {
 }
 
 struct WeighingView: View {
+    @EnvironmentObject private var loc: LocalizationManager
     let currentPressure: Float
     let isStabilizing: Bool
     let stabilityProgress: Float
-    
+
     var body: some View {
         VStack(spacing: 30) {
-            Text("Weighing...")
+            Text(loc.t("guided.weighing"))
                 .font(.system(size: 24, weight: .semibold, design: .rounded))
                 .foregroundStyle(.primary)
-            
+
             VStack(spacing: 10) {
                 Text(String(format: "%.1f", currentPressure))
                     .font(.system(size: 64, weight: .bold, design: .monospaced))
                     .foregroundStyle(.blue)
                     .animation(.easeInOut(duration: 0.2), value: currentPressure)
-                
-                Text("grams")
+
+                Text(loc.t("common.grams"))
                     .font(.system(size: 20, weight: .medium))
                     .foregroundStyle(.secondary)
             }
-            
+
             VStack(spacing: 12) {
-                Text("Release pressure while maintaining contact")
+                Text(loc.t("guided.releasePressure"))
                     .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(.orange)
                     .multilineTextAlignment(.center)
-                
-                Text("Keep your finger on the trackpad but apply as little pressure as possible")
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Text(loc.t("guided.keepMinPressure"))
                     .font(.system(size: 14, weight: .medium))
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: 350)
-                
+
                 if isStabilizing {
                     VStack(spacing: 8) {
-                        Text("Stabilizing...")
+                        Text(loc.t("guided.stabilizing"))
                             .font(.system(size: 14, weight: .medium))
                             .foregroundStyle(.orange)
-                        
+
                         // Progress bar
                         ZStack {
                             RoundedRectangle(cornerRadius: 4)
                                 .fill(.orange.opacity(0.2))
                                 .frame(width: 200, height: 8)
-                            
+
                             HStack {
                                 RoundedRectangle(cornerRadius: 4)
                                     .fill(.orange)
                                     .frame(width: 200 * CGFloat(stabilityProgress), height: 8)
                                     .animation(.linear(duration: 0.1), value: stabilityProgress)
-                                
+
                                 Spacer()
                             }
                         }
                         .frame(width: 200)
-                        
-                        Text("\(Int((1 - stabilityProgress) * 2) + 1)s remaining")
+
+                        Text(loc.t("guided.secondsRemaining", Int((1 - stabilityProgress) * 2) + 1))
                             .font(.system(size: 12, weight: .medium, design: .monospaced))
                             .foregroundStyle(.orange.opacity(0.8))
                     }
@@ -265,37 +276,31 @@ struct WeighingView: View {
     }
 }
 
-
 struct ResultView: View {
+    @EnvironmentObject private var loc: LocalizationManager
     let weight: Float
     let onRestart: () -> Void
-    
+
     var body: some View {
         VStack(spacing: 30) {
             Image(systemName: "checkmark.circle.fill")
                 .font(.system(size: 60))
                 .foregroundStyle(.green)
-                .scaleEffect(1.0)
-                .onAppear {
-                    withAnimation(.spring(response: 0.6, dampingFraction: 0.8)) {
-                        // Animation handled by parent view
-                    }
-                }
-            
-            Text("Your object weighs")
+
+            Text(loc.t("guided.result"))
                 .font(.system(size: 20, weight: .medium))
                 .foregroundStyle(.secondary)
-            
+
             VStack(spacing: 5) {
                 Text(String(format: "%.1f", weight))
                     .font(.system(size: 56, weight: .bold, design: .monospaced))
                     .foregroundStyle(.primary)
-                
-                Text("grams")
+
+                Text(loc.t("common.grams"))
                     .font(.system(size: 18, weight: .medium))
                     .foregroundStyle(.secondary)
             }
-            
+
             Button(action: onRestart) {
                 Image(systemName: "arrow.clockwise")
                     .font(.system(size: 20, weight: .medium))
@@ -309,8 +314,4 @@ struct ResultView: View {
             .buttonStyle(.plain)
         }
     }
-}
-
-#Preview {
-    TrackWeightView()
 }

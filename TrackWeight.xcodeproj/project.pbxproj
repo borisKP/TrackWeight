@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A1B2C3D4E5F7000000000001 /* LocalizationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F7000000000002 /* LocalizationManager.swift */; };
 		77292A882B931953001CA3F6 /* TrackWeightApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77292A872B931953001CA3F6 /* TrackWeightApp.swift */; };
 		77292A8A2B931953001CA3F6 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77292A892B931953001CA3F6 /* ContentView.swift */; };
 		77292A8C2B931954001CA3F6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 77292A8B2B931954001CA3F6 /* Assets.xcassets */; };
@@ -24,6 +25,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		A1B2C3D4E5F7000000000002 /* LocalizationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationManager.swift; sourceTree = "<group>"; };
 		77292A842B931953001CA3F6 /* TrackWeight.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TrackWeight.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		77292A872B931953001CA3F6 /* TrackWeightApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackWeightApp.swift; sourceTree = "<group>"; };
 		77292A892B931953001CA3F6 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -82,6 +84,7 @@
 				93ABD0202E2E01E200668D4F /* HomeView.swift */,
 				77292A9F2B931E02001CA3F6 /* WeighingViewModel.swift */,
 				93A095112E33359600E1E1D1 /* SettingsView.swift */,
+				A1B2C3D4E5F7000000000002 /* LocalizationManager.swift */,
 				77292AA12B931E03001CA3F6 /* TrackWeightView.swift */,
 				77292AA32B931E04001CA3F6 /* DebugView.swift */,
 				77292AA52B931E05001CA3F6 /* ScaleView.swift */,
@@ -193,6 +196,7 @@
 				77292AA42B931E05001CA3F6 /* ScaleView.swift in Sources */,
 				77292AA62B931E06001CA3F6 /* ScaleViewModel.swift in Sources */,
 				93A095122E33359600E1E1D1 /* SettingsView.swift in Sources */,
+				A1B2C3D4E5F7000000000001 /* LocalizationManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
