@@ -5,6 +5,8 @@
 **Turn your MacBook trackpad into a precision scale.**
 **把你的 MacBook 触控板变成一台精密电子秤。**
 
+![TrackWeight Multilingual Edition — MacBook trackpad scale with 18 languages and unit conversion](assets/00-cover.png)
+
 [![macOS](https://img.shields.io/badge/macOS-13.0%2B-blue.svg)](https://www.apple.com/macos/)
 [![Swift](https://img.shields.io/badge/Swift-6.0-orange.svg)](https://swift.org/)
 [![Version](https://img.shields.io/badge/version-1.1-red.svg)](#-release-notes--升级报告)
