@@ -17,6 +17,8 @@
 >
 > 本仓库是 [KrishKrosh/TrackWeight](https://github.com/KrishKrosh/TrackWeight) 的增强 Fork，在原作基础上新增 **简体中文完整翻译**、**18 种界面语言自由切换**、**最大重量警告** 与 **重量单位换算**。
 
+📝 **改造日志 / Development log** — [把 MacBook 触控板变成一台电子秤：TrackWeight 翻译改造全记录](https://boriskp.github.io/TrackWeight/)
+
 </div>
 
 ---
