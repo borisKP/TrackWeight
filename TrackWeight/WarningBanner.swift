@@ -18,11 +18,11 @@ struct WarningBanner: View {
                 .font(.system(size: compact ? 12 : 13, weight: .semibold))
                 .foregroundStyle(.primary)
                 .fixedSize(horizontal: false, vertical: true)
-                .multilineTextAlignment(.leading)
+                .multilineTextAlignment(.center)
         }
         .padding(.horizontal, compact ? 12 : 16)
         .padding(.vertical, compact ? 9 : 11)
-        .frame(maxWidth: 560, alignment: .leading)
+        .frame(maxWidth: 560, alignment: .center)
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: 14, style: .continuous)

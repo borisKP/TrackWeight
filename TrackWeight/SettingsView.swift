@@ -24,13 +24,13 @@ struct SettingsView: View {
                             Text(loc.t("common.settings"))
                                 .font(.system(size: 30, weight: .bold, design: .rounded))
                                 .foregroundStyle(TrackWeightTheme.accentGradient)
-                            Text("TrackWeight / CONTROL CENTER")
+                            Text(loc.t("settings.controlCenter"))
                                 .font(.system(size: 10, weight: .bold, design: .monospaced))
                                 .tracking(1.2)
                                 .foregroundStyle(.secondary)
                         }
                         Spacer()
-                        SignalBadge(title: "System", isActive: true)
+                        SignalBadge(title: loc.t("common.system"), isActive: true)
                     }
                     .padding(.bottom, 4)
 
