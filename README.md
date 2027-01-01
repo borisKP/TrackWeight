@@ -172,7 +172,7 @@ TrackWeight 使用 [Takuto Nakamura](https://github.com/Kyome22) 的 [Open Multi
 1. Go to [Releases](https://github.com/borisKP/TrackWeight/releases). / 前往 [Releases](https://github.com/borisKP/TrackWeight/releases) 页面。
 2. Download the latest `TrackWeight-Multilingual-v1.2.dmg`. / 下载最新的 `TrackWeight-Multilingual-v1.2.dmg`。
 3. Open the DMG and drag the app into Applications. / 打开 DMG，将应用拖入「应用程序」文件夹。
-4. If macOS says the developer is unverified on first launch, open System Settings → Privacy & Security → Open Anyway. / 首次运行若提示未验证开发者，请在「系统设置 → 隐私与安全性」中点击「仍要打开」。
+4. On first launch, macOS may show “Apple cannot verify the developer”. Right-click `TrackWeight.app`, choose **Open**, then confirm. You can also use System Settings → Privacy & Security → **Open Anyway**. / 首次运行可能提示“无法验证开发者”。请右键点击 `TrackWeight.app`，选择「打开」并确认，也可以前往「系统设置 → 隐私与安全性」点击「仍要打开」。
 
 ### Option 2: Homebrew (original version) / 方式二：Homebrew（原版）
 
