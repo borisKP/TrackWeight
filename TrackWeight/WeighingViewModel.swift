@@ -37,6 +37,7 @@ final class WeighingViewModel: ObservableObject {
     @Published var isStabilizing: Bool = false
     
     func startWeighing() {
+        stopListening()
         state = .waitingForFinger
         hasDetectedFinger = false
         hasDetectedItem = false
@@ -190,7 +191,6 @@ final class WeighingViewModel: ObservableObject {
         
         // log the average pressure (moving avg)
         let avgPressure = pressureHistory.reduce(0, +) / Float(pressureHistory.count)
-        print("average pressure: \(avgPressure)")
         currentPressure = avgPressure
         
         
@@ -209,10 +209,7 @@ final class WeighingViewModel: ObservableObject {
                 if pressureHistory.count == historySize && !hasDetectedItem {
                     let rateOfChange = pressureHistory.last! - pressureHistory.first!
                     if rateOfChange > rateOfChangeThreshold {
-                        print("pressure before item: \(pressureHistory)")
-                        print("Old baseline: \(baselinePressure)")
                         baselinePressure = pressureHistory.first!
-                        print("New baseline: \(baselinePressure)")
                         hasDetectedItem = true
                         state = .weighing
                         resetStabilityTimer()
@@ -224,6 +221,11 @@ final class WeighingViewModel: ObservableObject {
             }
             
         case .weighing:
+            // The finger is the tare reference. Display only the pressure added
+            // after the item is placed, otherwise the finger itself is counted.
+            currentPressure = max(0, avgPressure - baselinePressure)
+            // Keep the last valid value so lifting the item can finish the session.
+            finalWeight = currentPressure
             // Check if weight is stable (hasn't changed by more than 2g)
             let weightDifference = stabilityStartTime != nil ? abs(currentPressure - stableWeight) : 0
             

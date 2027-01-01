@@ -2,39 +2,31 @@
 //  WarningBanner.swift
 //  TrackWeight
 //
-//  可复用的 ⚠️ 警告横幅，用于显示最大重量等提示。
-//
 
 import SwiftUI
 
 struct WarningBanner: View {
-    @EnvironmentObject private var loc: LocalizationManager
     let text: String
-    /// 设置页等窄容器中使用略紧凑的内边距；字体大小与三处保持一致。
     var compact: Bool = false
 
     var body: some View {
-        // 宽度贴合文字、整体左右居中，避免铺满窗口的宽黄框。
-        // 三处（首页 / 称重 / 引导 / 设置）统一加大字号。
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
-            Text("⚠️")
-                .font(.system(size: 16))
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .font(.system(size: compact ? 12 : 14, weight: .semibold))
+                .foregroundStyle(TrackWeightTheme.warning)
             Text(text)
-                .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(Color.orange)
+                .font(.system(size: compact ? 12 : 13, weight: .semibold))
+                .foregroundStyle(.primary)
                 .fixedSize(horizontal: false, vertical: true)
-                .multilineTextAlignment(.center)
+                .multilineTextAlignment(.leading)
         }
-        .padding(.horizontal, compact ? 12 : 14)
-        .padding(.vertical, compact ? 8 : 10)
-        .frame(maxWidth: 560)
-        .background(
-            RoundedRectangle(cornerRadius: 12)
-                .fill(Color.orange.opacity(0.10))
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 12)
-                .stroke(Color.orange.opacity(0.25), lineWidth: 1)
-        )
+        .padding(.horizontal, compact ? 12 : 16)
+        .padding(.vertical, compact ? 9 : 11)
+        .frame(maxWidth: 560, alignment: .leading)
+        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .stroke(TrackWeightTheme.warning.opacity(0.35), lineWidth: 1)
+        }
     }
 }

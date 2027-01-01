@@ -1,23 +1,28 @@
 <div align="center">
 
-# TrackWeight · Multilingual Edition v1.1
+# TrackWeight · Multilingual Edition v1.2
 
 **Turn your MacBook trackpad into a precision scale.**
 **把你的 MacBook 触控板变成一台精密电子秤。**
 
 ![TrackWeight Multilingual Edition — MacBook trackpad scale with 18 languages and unit conversion](assets/00-cover.png)
 
+
 [![macOS](https://img.shields.io/badge/macOS-13.0%2B-blue.svg)](https://www.apple.com/macos/)
 [![Swift](https://img.shields.io/badge/Swift-6.0-orange.svg)](https://swift.org/)
-[![Version](https://img.shields.io/badge/version-1.1-red.svg)](#-release-notes--升级报告)
+[![Version](https://img.shields.io/badge/version-1.2-red.svg)](#-release-notes--升级报告)
 [![Languages](https://img.shields.io/badge/languages-18-purple.svg)](#-languages--多语言)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-> This repository is an enhanced fork of [KrishKrosh/TrackWeight](https://github.com/KrishKrosh/TrackWeight), adding **full Simplified Chinese localization**, **18 switchable interface languages**, a **maximum-weight warning**, and **weight-unit conversion**.
+> This fork keeps the original weighing workflow and adds **Simplified Chinese**, **18 selectable interface languages**, a **follow-system option**, a **weight warning**, and **unit conversion**.
 >
-> 本仓库是 [KrishKrosh/TrackWeight](https://github.com/KrishKrosh/TrackWeight) 的增强 Fork，在原作基础上新增 **简体中文完整翻译**、**18 种界面语言自由切换**、**最大重量警告** 与 **重量单位换算**。
+> 这个 Fork 保留原版的称重流程，补上了 **简体中文**、**18 种可切换界面语言**、**跟随系统语言**、**重量警告** 和 **单位换算**。
 
 📝 **改造日志 / Development log** — [把 MacBook 触控板变成一台电子秤：TrackWeight 翻译改造全记录](https://boriskp.github.io/TrackWeight/)
+
+> **v1.2 is a second pass over the interaction design.** The weighing page has six styles. Switch with the arrow buttons or a horizontal swipe. Optional sounds mark touch, zeroing and guided weighing. The original scale view is back, and the compression style uses a simple line drawing of a finger pressing the glass trackpad.
+>
+> **v1.2 对交互重新做了一轮打磨。** 称重页提供六种样式，可用左右按钮或横向滑动切换。提示音可标记触摸、归零和引导称重。原版秤体已经恢复，按压样式改成线条化手指按压玻璃触控板。
 
 </div>
 
@@ -25,9 +30,9 @@
 
 ## 📖 Introduction / 简介
 
-**EN** — TrackWeight is a macOS app that uses the **Force Touch pressure sensor** built into modern MacBook trackpads to turn the trackpad into a precision scale that reads out in grams.
+**EN** — TrackWeight reads the Force Touch pressure sensor in a modern MacBook trackpad and presents the result as grams.
 
-**中文** — TrackWeight 是一款 macOS 应用，它利用现代 MacBook 触控板内置的 **Force Touch 压力传感器**，把触控板变成一台可以读出克数的精密称重仪。
+**中文** — TrackWeight 读取 MacBook 触控板的 Force Touch 压力传感器，把压力换算成克数显示。
 
 https://github.com/user-attachments/assets/7eaf9e0b-3dec-4829-b868-f54a8fd53a84
 
@@ -36,17 +41,24 @@ https://github.com/user-attachments/assets/7eaf9e0b-3dec-4829-b868-f54a8fd53a84
 1. Open the app and go to the Weighing tab. / 打开应用，进入称重界面。
 2. Rest a finger lightly on the trackpad. / 将手指轻放在触控板上。
 3. While keeping contact, place the item to be weighed on the trackpad. / 保持手指接触的同时，把待测物品放到触控板上。
-4. Minimize the reference finger's pressure — the displayed reading is the item's weight. / 尽量减小参考手指的压力——此时显示的读数即为物品重量。
+4. Keep the reference finger in contact with as little pressure as possible. The number on screen is the item's weight. / 保持手指接触，同时尽量减小按压力度。屏幕上的数字就是物品重量。
 
 ---
 
+## 🖼️ Screenshots / 界面截图
+
+This screenshot shows the v1.2 weighing interface and its animation pager. / 这张截图展示 v1.2 称重界面与动画切换控件。
+
+![TrackWeight v1.2 animation pager and weighing display](assets/01-v1.2-weighing-preview.png)
+
+
 ## 🆚 Differences from the Original / 与原版有什么不同
 
-**EN** — The original [KrishKrosh/TrackWeight](https://github.com/KrishKrosh/TrackWeight) is an English-only build with no weight warning and no unit conversion. The enhancements below are unique to this fork:
+**EN** — The original [KrishKrosh/TrackWeight](https://github.com/KrishKrosh/TrackWeight) is English-only and does not include the warning or unit settings listed here.
 
-**中文** — 原版 [KrishKrosh/TrackWeight](https://github.com/KrishKrosh/TrackWeight) 是英文单语、无重量警告、无单位换算的原生版本。以下增强均为本仓库独有：
+**中文** — 原版 [KrishKrosh/TrackWeight](https://github.com/KrishKrosh/TrackWeight) 只有英文，也没有下表中的重量警告和单位设置。
 
-| Feature / 功能 | Original / 原版 | This Fork v1.1 / 本 Fork v1.1 |
+| Feature / 功能 | Original / 原版 | This Fork v1.2 / 本 Fork v1.2 |
 | --- | --- | --- |
 | Interface languages / 界面语言 | English only / 仅英文 | **18 languages + follow system**, switch instantly / **18 种语言 + 跟随系统**，即时切换 |
 | Arabic RTL / 阿拉伯语 RTL | ❌ | ✅ Automatic mirrored layout / 自动镜像布局 |
@@ -57,6 +69,9 @@ https://github.com/user-attachments/assets/7eaf9e0b-3dec-4829-b868-f54a8fd53a84
 | About page / 关于页 | Basic / 原生 | ✅ Redesigned with translator credit / 科技感设计 + 翻译者署名 |
 | Home layout / 首页布局 | Subtitle clipped / 副标题截断 | ✅ Fully visible, buttons not pushed out / 完整显示、按钮不被挤出 |
 | Build method / 构建方式 | SPM | ✅ Local framework, manual embedding (offline build) / 本地 framework 手动嵌入，可离线构建 |
+| Animation profiles / 动画效果 | Original scale only / 原版秤体 | ✅ Digital, finger-pressure, signal bars, radar, minimal and original / 数显、手指按压、信号柱、雷达、简洁、原版六种效果 |
+| Sound cues / 提示音 | ❌ | ✅ Touch start/end, zeroing and guided-state cues with a settings toggle / 触摸开始结束、归零与引导状态提示音，可在设置中开关 |
+| Header controls / 顶部控件 | Basic / 基础 | ✅ Unified capsule sizing, animation pager and status badge alignment / 统一胶囊尺寸、动画切换器与状态徽章对齐 |
 
 > See **[UPGRADE_REPORT.md](UPGRADE_REPORT.md)** for the complete change log and measurement references.
 > 完整改动明细与计量依据见 **[升级报告 UPGRADE_REPORT.md](UPGRADE_REPORT.md)**。
@@ -67,18 +82,22 @@ https://github.com/user-attachments/assets/7eaf9e0b-3dec-4829-b868-f54a8fd53a84
 
 - 🇨🇳 **Full Simplified Chinese localization** — UI, guide, settings and debug console all localized. / **简体中文完整翻译**——界面、引导、设置与调试控制台均已汉化。
 - 🌐 **18 languages + follow system** — switchable from the Home 🌐 button or Settings; includes Arabic RTL. / **18 种语言 + 跟随系统**——首页 🌐 按钮或设置页均可切换，含阿拉伯语 RTL。
-- 🔌 **Extensible language architecture** — add a language by adding one table entry, no UI code changes. / **可扩展的语言架构**——新增语言只需加一条语言表，无需改动界面代码。
-- ⚠️ **Maximum-weight warning** — a restrained but clear banner across all screens, with a conservative limit of approx. 3.5 kg. / **最大重量警告**——各界面统一显示醒目而克制的警告横幅，采用约 3.5 kg 的保守上限。
-- ⚖️ **Unit conversion with professional descriptions** — g / kg / oz / lb / jin, each with an authoritative conversion note; readings convert in real time. / **重量单位换算 + 专业释义**——克/千克/盎司/磅/市斤，各附权威换算说明，读数实时换算。
-- 🎨 **Tech-inspired design** — gradient title, status animations and an About page with translator credit. / **科技感设计**——渐变标题、状态动效与含翻译者署名的「关于」页。
+- 🔌 **Extensible language architecture** — add a language table without changing the views. / **可扩展的语言架构**——增加语言表即可，不用改界面代码。
+- ⚠️ **Maximum-weight warning** — a clear banner on every main screen, with a conservative limit of about 3.5 kg. / **最大重量警告**——主要页面都显示统一横幅，上限采用约 3.5 kg 的保守值。
+- ⚖️ **Unit conversion** — g / kg / oz / lb / jin, with the conversion note shown in Settings. / **重量单位换算**——支持克、千克、盎司、磅和市斤，设置页显示换算说明。
+- 🎨 **Visual refresh** — gradient titles, status motion and a redesigned About page. / **视觉更新**——渐变标题、状态动效和重新设计的「关于」页。
+- 🎞️ **Six weighing animations** — digital, finger pressure, signal bars, radar, minimal and original scale. Switch with arrows or a horizontal swipe. / **六种称重动画**——数显、手指按压、信号柱、雷达、简洁和原版秤体，可用左右按钮或横向滑动切换。
+- 🔊 **Sound cues** — optional sounds for touch, zeroing and guided weighing. / **提示音**——触摸、归零和引导称重都可播放提示音。
+- 📐 **Unified controls** — the animation pager and live-status badge use the same capsule size and alignment. / **统一控件**——动画切换器与实时状态徽章使用相同的胶囊尺寸和对齐方式。
+
 
 ---
 
 ## 🌐 Languages / 多语言
 
-**EN** — The app supports **18 interface languages + follow-system** (19 options). Tap the 🌐 button in the top-right of the Home screen to switch at any time, or use Settings → Language. Changes take effect immediately.
+**EN** — The app supports **18 interface languages plus follow-system**. Use the 🌐 button on Home or open Settings → Language. The choice applies immediately.
 
-**中文** — 应用支持 **18 种界面语言 + 跟随系统**，共 19 个选项。首页右上角的 🌐 按钮即可随时切换，也可在「设置 → 语言」中切换。更改即时生效。
+**中文** — 应用支持 **18 种界面语言和跟随系统**。点击首页的 🌐 按钮，或打开「设置 → 语言」，选择会立即生效。
 
 | Language / 语言 | Language / 语言 | Language / 语言 |
 | --- | --- | --- |
@@ -98,24 +117,24 @@ https://github.com/user-attachments/assets/7eaf9e0b-3dec-4829-b868-f54a8fd53a84
 
 ### How to add a language / 如何新增语言
 
-All copy lives in `TrackWeight/LocalizationManager.swift` as a semantic-key → string table. To add a language:
+Language text lives in `TrackWeight/LocalizationManager.swift` as semantic keys and string tables. Add a language by updating four places.
 
-1. Add a `case` to the `AppLanguage` enum.
-2. Add its native display name in `displayName`.
-3. Add the language-code mapping in `systemLanguageMap`.
-4. Add a matching sub-dictionary in `strings` with the translated keys.
+1. Add a `case` to `AppLanguage`.
+2. Add its native name to `displayName`.
+3. Add the language code to `systemLanguageMap`.
+4. Add the translated keys to `strings`.
 
-No UI code changes are needed. Missing keys fall back to English, and RTL languages are mirrored automatically once registered in `AppLanguage.isRTL`.
+Views do not need to change. Missing keys fall back to English. Register an RTL language in `AppLanguage.isRTL` to mirror the layout.
 
-所有文案集中在 `TrackWeight/LocalizationManager.swift`，采用「语义键 → 文案」的语言表结构。新增语言只需：在 `AppLanguage` 加一个 `case`、在 `displayName` 补原生显示名、在 `systemLanguageMap` 补语言代码映射、在 `strings` 新增同名子字典并翻译各语义键。界面代码无需改动；缺项自动回退英文，RTL 语言在 `AppLanguage.isRTL` 登记后自动镜像。
+所有文案都在 `TrackWeight/LocalizationManager.swift`。新增语言时，在 `AppLanguage`、`displayName`、`systemLanguageMap` 和 `strings` 中补上对应内容。界面代码不用改，缺少的键会回退英文。RTL 语言登记到 `AppLanguage.isRTL` 后会自动镜像布局。
 
 ---
 
 ## ⚖️ Weight Units / 重量单位
 
-**EN** — Settings offers professional unit descriptions, with conversion factors verified against public information from national metrology authorities. Readings are stored internally in grams and converted in real time.
+**EN** — Settings shows the conversion note for each unit. Readings are stored in grams and converted when you switch units.
 
-**中文** — 设置页单位选择附带专业括号说明，换算关系依据国家计量机构公开资料核实。底层读数统一按克存储，选择单位后实时换算。
+**中文** — 设置页会显示每个单位的换算说明。读数统一按克保存，切换单位时实时换算。
 
 - **g** — gram, 1 g = 0.001 kg / 克，1 克 = 0.001 千克
 - **kg** — kilogram, SI base unit of mass; 1 kg = 1000 g / 千克，国际单位制质量基本单位，1 千克 = 1000 克
@@ -123,17 +142,17 @@ No UI code changes are needed. Missing keys fall back to English, and RTL langua
 - **lb** — pound, 1 lb = 453.59237 g ≈ 0.454 kg / 磅，1 磅 = 453.59237 克 ≈ 0.454 千克
 - **jin** — Chinese jin (shìjīn), 1 jin = 500 g = 0.5 kg / 中国市斤，1 斤 = 500 克 = 0.5 千克
 
-All 18 languages provide localized descriptions that switch with the interface language. / 全部 18 种语言均提供本地化说明，随界面语言即时切换。
-
 ---
 
 ## ⚙️ How it works / 工作原理
 
-TrackWeight is based on a customized fork of [Open Multi-Touch Support](https://github.com/krishkrosh/OpenMultitouchSupport) by [Takuto Nakamura](https://github.com/Kyome22), which privately accesses all mouse and trackpad events on macOS to obtain pressure data unavailable to standard apps.
+TrackWeight uses a customized fork of [Open Multi-Touch Support](https://github.com/krishkrosh/OpenMultitouchSupport) by [Takuto Nakamura](https://github.com/Kyome22). It reads mouse and trackpad events that standard apps cannot access.
 
-The key insight: pressure events are only generated when the trackpad detects capacitance (a finger or conductive object touching it). At that moment, the Force Touch sensor's pressure reading — which MultitouchSupport reports natively in grams — can be calibrated into a weight.
+Pressure data appears only when the trackpad detects capacitance from a finger or another conductive object. MultitouchSupport reports that pressure in grams, which TrackWeight calibrates as weight.
 
-TrackWeight 基于 [Takuto Nakamura](https://github.com/Kyome22) 的 [Open Multi-Touch Support 库](https://github.com/krishkrosh/OpenMultitouchSupport) 定制分支，私有访问 macOS 上所有鼠标与触控板事件，从而获取标准应用无法读取的压力数据。关键在于：只有触控板检测到电容（手指或导电物体接触）时才产生压力事件，此时 Force Touch 传感器的读数（MultitouchSupport 原生即以克为单位）经标定后即可换算为重量。
+TrackWeight 使用 [Takuto Nakamura](https://github.com/Kyome22) 的 [Open Multi-Touch Support 库](https://github.com/krishkrosh/OpenMultitouchSupport) 定制分支，读取标准应用无法访问的鼠标和触控板事件。
+
+触控板检测到手指或其他导电物体后才会产生压力数据。MultitouchSupport 直接以克提供读数，TrackWeight 再用它进行重量标定。
 
 ---
 
@@ -151,7 +170,7 @@ TrackWeight 基于 [Takuto Nakamura](https://github.com/Kyome22) 的 [Open Multi
 ### Option 1: Download the DMG (recommended) / 方式一：下载 DMG（推荐）
 
 1. Go to [Releases](https://github.com/borisKP/TrackWeight/releases). / 前往 [Releases](https://github.com/borisKP/TrackWeight/releases) 页面。
-2. Download the latest `TrackWeight-Multilingual-v1.1.dmg`. / 下载最新的 `TrackWeight-Multilingual-v1.1.dmg`。
+2. Download the latest `TrackWeight-Multilingual-v1.2.dmg`. / 下载最新的 `TrackWeight-Multilingual-v1.2.dmg`。
 3. Open the DMG and drag the app into Applications. / 打开 DMG，将应用拖入「应用程序」文件夹。
 4. If macOS says the developer is unverified on first launch, open System Settings → Privacy & Security → Open Anyway. / 首次运行若提示未验证开发者，请在「系统设置 → 隐私与安全性」中点击「仍要打开」。
 
@@ -176,9 +195,9 @@ See [.github/workflows/README.md](.github/workflows/README.md) for build-pipelin
 
 ## 🔬 Calibration / 标定过程
 
-**EN** — The weight calculation was verified by placing a MacBook trackpad directly on a traditional scale, applying objects of known weight while keeping a finger in contact, then comparing and calibrating the pressure readings for consistent accuracy across weight ranges.
+**EN** — We compared pressure readings with a conventional scale. The MacBook trackpad sat on the reference scale while known weights were applied and a finger stayed in contact. The readings were calibrated across several weight ranges.
 
-**中文** — 重量计算通过以下方式验证：将 MacBook 触控板直接置于传统电子秤之上，在保持手指接触的同时施加各种已知重量的物体，将压力读数与电子秤测量值对比并标定，确保不同重量区间保持一致精度。
+**中文** — 我们把 MacBook 触控板放在传统电子秤上，在保持手指接触的同时放置已知重量的物体，再把两边的读数进行对比和标定。
 
 ---
 
@@ -195,6 +214,7 @@ See [.github/workflows/README.md](.github/workflows/README.md) for build-pipelin
 
 See **[UPGRADE_REPORT.md](UPGRADE_REPORT.md)** for details. / 各版本改动详情见 **[升级报告 UPGRADE_REPORT.md](UPGRADE_REPORT.md)**：
 
+- **v1.2** — six selectable weighing animations, line-art finger pressure interaction, restored original scale style, touch-state transitions, optional sound cues, synchronized settings and weighing-page controls, unified header capsule sizing, and layout alignment refinements. / **v1.2**——六种可选称重动画、线条化手指按压交互、恢复原版秤体、触摸状态过渡、可选提示音、设置页与称重页同步、顶部胶囊控件统一尺寸，以及布局对齐优化。
 - **v1.1** — optimized maximum-weight warning, redesigned warning banners, professional unit descriptions, version bump. / 警告上限优化、警告横幅美化、单位专业释义、版本升级。
 - **v1.0** — Chinese localization, multilingual architecture, RTL, warning and unit conversion, layout fixes. / 中文翻译、多语言架构、RTL、警告与单位换算、布局修复。
 

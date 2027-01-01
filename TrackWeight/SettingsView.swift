@@ -12,60 +12,48 @@ struct SettingsView: View {
     @Environment(\.openWindow) private var openWindow
     @StateObject private var viewModel = ContentViewModel()
     @State private var showDebugView = false
+    @AppStorage("TrackWeight.scaleAnimationStyle") private var animationStyleRaw = ScaleAnimationStyle.digital.rawValue
+    @AppStorage("TrackWeight.soundEnabled") private var soundEnabled = true
 
     var body: some View {
-        VStack(spacing: 0) {
-            // Minimal Header
-            Text(loc.t("common.settings"))
-                .font(.title)
-                .fontWeight(.medium)
-                .padding(.top, 32)
-                .padding(.bottom, 32)
-
-            // Settings Cards — 用 ScrollView 保证小窗口下所有卡片可见
+        TechBackground {
             ScrollView {
-                VStack(spacing: 20) {
-                    // Language Card —— 下拉菜单选择语言
+                VStack(spacing: 18) {
+                    HStack(alignment: .center) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(loc.t("common.settings"))
+                                .font(.system(size: 30, weight: .bold, design: .rounded))
+                                .foregroundStyle(TrackWeightTheme.accentGradient)
+                            Text("TrackWeight / CONTROL CENTER")
+                                .font(.system(size: 10, weight: .bold, design: .monospaced))
+                                .tracking(1.2)
+                                .foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        SignalBadge(title: "System", isActive: true)
+                    }
+                    .padding(.bottom, 4)
+
                     SettingsCard {
                         VStack(alignment: .leading, spacing: 12) {
-                            HStack(spacing: 10) {
-                                Image(systemName: "globe")
-                                    .font(.headline)
-                                    .foregroundColor(.accentColor)
-                                Text(loc.t("common.language"))
-                                    .font(.headline)
-                                    .fontWeight(.medium)
-                                Spacer()
-                            }
-
+                            SettingsCardHeader(icon: "globe", title: loc.t("common.language"))
                             Picker(loc.t("common.language"), selection: $loc.language) {
                                 ForEach(AppLanguage.allCases) { lang in
-                                    Text(lang.displayName).tag(lang)
+                                    Text(lang.localizedDisplayName(using: loc)).tag(lang)
                                 }
                             }
                             .pickerStyle(.menu)
                             .labelsHidden()
                             .frame(maxWidth: .infinity, alignment: .leading)
-
                             Text(loc.t("settings.languageHint"))
                                 .font(.caption)
-                                .foregroundColor(.secondary)
+                                .foregroundStyle(.secondary)
                         }
                     }
 
-                    // Weight Unit Card —— 重量单位换算选择
                     SettingsCard {
                         VStack(alignment: .leading, spacing: 12) {
-                            HStack(spacing: 10) {
-                                Image(systemName: "scalemass")
-                                    .font(.headline)
-                                    .foregroundColor(.accentColor)
-                                Text(loc.t("unit.settings"))
-                                    .font(.headline)
-                                    .fontWeight(.medium)
-                                Spacer()
-                            }
-
+                            SettingsCardHeader(icon: "scalemass", title: loc.t("unit.settings"))
                             Picker(loc.t("unit.title"), selection: $units.unit) {
                                 ForEach(WeightUnit.allCases) { unit in
                                     Text(loc.t(unit.detailKey)).tag(unit)
@@ -77,126 +65,185 @@ struct SettingsView: View {
                         }
                     }
 
-                    // Device Card
                     SettingsCard {
-                        VStack(spacing: 20) {
-                            HStack {
-                                HStack(spacing: 12) {
-                                    Text(loc.t("settings.trackpad"))
-                                        .font(.headline)
-                                        .fontWeight(.medium)
+                        VStack(alignment: .leading, spacing: 12) {
+                            SettingsCardHeader(icon: "sparkles", title: loc.t("settings.animation"))
+                            LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+                                ForEach(ScaleAnimationStyle.allCases) { style in
+                                    AnimationStyleButton(
+                                        style: style,
+                                        title: style.localizedDisplayName(using: loc),
+                                        isSelected: animationStyleRaw == style.rawValue
+                                    ) {
+                                        animationStyleRaw = style.rawValue
+                                    }
                                 }
+                            }
+                            Text(loc.t("settings.animationHint"))
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
 
+                    SettingsCard {
+                        VStack(alignment: .leading, spacing: 12) {
+                            SettingsCardHeader(icon: "speaker.wave.2", title: loc.t("settings.sound"))
+                            HStack(alignment: .center, spacing: 12) {
+                                Text(loc.t("settings.soundEnabled"))
+                                    .font(.system(size: 13, weight: .medium, design: .rounded))
+                                    .foregroundStyle(.primary)
+                                Spacer(minLength: 16)
+                                Toggle("", isOn: $soundEnabled)
+                                    .labelsHidden()
+                                    .toggleStyle(.switch)
+                            }
+                            Text(loc.t("settings.soundHint"))
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+
+                    SettingsCard {
+                        VStack(alignment: .leading, spacing: 14) {
+                            HStack {
+                                SettingsCardHeader(icon: "rectangle.connected.to.line.below", title: loc.t("settings.trackpad"))
                                 Spacer()
-
                                 if !viewModel.availableDevices.isEmpty {
                                     Text(loc.t("settings.devices", viewModel.availableDevices.count))
                                         .font(.caption)
-                                        .foregroundColor(.secondary)
+                                        .foregroundStyle(.secondary)
                                 }
                             }
-
                             if !viewModel.availableDevices.isEmpty {
-                                HStack {
-                                    Picker("", selection: Binding(
-                                        get: { viewModel.selectedDevice },
-                                        set: { device in
-                                            if let device = device {
-                                                viewModel.selectDevice(device)
-                                            }
-                                        }
-                                    )) {
-                                        ForEach(viewModel.availableDevices, id: \.self) { device in
-                                            Text(device.deviceName)
-                                                .tag(device as OMSDeviceInfo?)
-                                        }
+                                Picker("", selection: Binding(
+                                    get: { viewModel.selectedDevice },
+                                    set: { device in
+                                        if let device { viewModel.selectDevice(device) }
                                     }
-                                    .pickerStyle(MenuPickerStyle())
-
-                                    Spacer()
+                                )) {
+                                    ForEach(viewModel.availableDevices, id: \.self) { device in
+                                        Text(device.deviceName).tag(device as OMSDeviceInfo?)
+                                    }
                                 }
+                                .pickerStyle(.menu)
+                                .frame(maxWidth: .infinity, alignment: .leading)
                             } else {
-                                HStack {
-                                    Text(loc.t("settings.noDevices"))
-                                        .foregroundColor(.secondary)
-                                    Spacer()
-                                }
+                                Label(loc.t("settings.noDevices"), systemImage: "exclamationmark.circle")
+                                    .foregroundStyle(.secondary)
                             }
                         }
                     }
 
-                    // Debug Card
-                    SettingsCard {
-                        Button(action: { showDebugView = true }) {
-                            HStack(spacing: 16) {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(loc.t("settings.debugConsole"))
-                                        .font(.headline)
-                                        .fontWeight(.medium)
-                                        .foregroundColor(.primary)
+                    SettingsRowButton(
+                        icon: "terminal",
+                        title: loc.t("settings.debugConsole"),
+                        subtitle: loc.t("settings.debugDesc"),
+                        action: { showDebugView = true }
+                    )
 
-                                    Text(loc.t("settings.debugDesc"))
-                                        .font(.caption)
-                                        .foregroundColor(.secondary)
-                                }
+                    SettingsRowButton(
+                        icon: "info.circle",
+                        title: loc.t("settings.about"),
+                        subtitle: loc.t("settings.aboutDesc"),
+                        action: { openWindow(id: "about") }
+                    )
 
-                                Spacer()
-
-                                Image(systemName: "chevron.right")
-                                    .font(.caption)
-                                    .fontWeight(.medium)
-                                    .foregroundColor(.secondary.opacity(0.6))
-                            }
-                            .contentShape(Rectangle())
-                        }
-                        .buttonStyle(CardButtonStyle())
-                    }
-
-                    // About Card —— 恢复用户提到的"关于"入口
-                    SettingsCard {
-                        Button(action: { openWindow(id: "about") }) {
-                            HStack(spacing: 16) {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(loc.t("settings.about"))
-                                        .font(.headline)
-                                        .fontWeight(.medium)
-                                        .foregroundColor(.primary)
-
-                                    Text(loc.t("settings.aboutDesc"))
-                                        .font(.caption)
-                                        .foregroundColor(.secondary)
-                                }
-
-                                Spacer()
-
-                                Image(systemName: "info.circle")
-                                    .font(.title3)
-                                    .foregroundColor(.accentColor)
-                            }
-                            .contentShape(Rectangle())
-                        }
-                        .buttonStyle(CardButtonStyle())
-                    }
-
-                    // 最大重量警告
                     WarningBanner(text: loc.t("warning.maxWeight"), compact: true)
                 }
-                .frame(maxWidth: 480)
-                .padding(.horizontal, 40)
+                .frame(maxWidth: 520)
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, 28)
+                .padding(.vertical, 24)
             }
-
-            Spacer()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(NSColor.windowBackgroundColor))
         .sheet(isPresented: $showDebugView) {
             DebugView()
                 .frame(minWidth: 420, minHeight: 360)
                 .environmentObject(loc)
         }
-        .onAppear {
-            viewModel.loadDevices()
+        .onAppear { viewModel.loadDevices() }
+    }
+}
+
+private struct SettingsCardHeader: View {
+    let icon: String
+    let title: String
+
+    var body: some View {
+        Label(title, systemImage: icon)
+            .font(.system(size: 14, weight: .bold, design: .rounded))
+            .foregroundStyle(.primary)
+    }
+}
+
+private struct AnimationStyleButton: View {
+    let style: ScaleAnimationStyle
+    let title: String
+    let isSelected: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 9) {
+                Image(systemName: style.icon)
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(isSelected ? TrackWeightTheme.cyan : .secondary)
+                    .frame(width: 22)
+                Text(title)
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(.primary)
+                    .lineLimit(1)
+                Spacer(minLength: 0)
+                if isSelected {
+                    Image(systemName: "checkmark.circle.fill")
+                        .foregroundStyle(TrackWeightTheme.cyan)
+                }
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 10)
+            .background(isSelected ? TrackWeightTheme.cyan.opacity(0.14) : .white.opacity(0.045), in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 11, style: .continuous).stroke(isSelected ? TrackWeightTheme.cyan.opacity(0.5) : .white.opacity(0.1), lineWidth: 1))
         }
+        .buttonStyle(.plain)
+    }
+}
+
+private struct SettingsRowButton: View {
+    let icon: String
+    let title: String
+    let subtitle: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 14) {
+                Image(systemName: icon)
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(TrackWeightTheme.cyan)
+                    .frame(width: 28, height: 28)
+                    .background(TrackWeightTheme.cyan.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title)
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(.primary)
+                    Text(subtitle)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(.secondary)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(CardButtonStyle())
+        .frame(maxWidth: .infinity)
+        .padding(20)
+        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(.white.opacity(0.15), lineWidth: 1))
     }
 }
 
@@ -208,14 +255,11 @@ struct SettingsCard<Content: View>: View {
     }
 
     var body: some View {
-        VStack {
+        GlassPanel(padding: 20) {
             content
+                .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(24)
-        .background(Color(NSColor.controlBackgroundColor))
-        .cornerRadius(16)
-        .shadow(color: Color.black.opacity(0.03), radius: 1, x: 0, y: 1)
-        .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 4)
+        .frame(maxWidth: .infinity)
     }
 }
 
@@ -223,6 +267,7 @@ struct CardButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .scaleEffect(configuration.isPressed ? 0.98 : 1.0)
+            .opacity(configuration.isPressed ? 0.82 : 1.0)
             .animation(.easeInOut(duration: 0.1), value: configuration.isPressed)
     }
 }

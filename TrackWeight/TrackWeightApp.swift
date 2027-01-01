@@ -19,6 +19,7 @@ struct TrackWeightApp: App {
                 // RTL 语言（如阿拉伯语）自动镜像布局
                 .environment(\.layoutDirection, LocalizationManager.shared.isRTL ? .rightToLeft : .leftToRight)
         }
+        .defaultSize(width: 820, height: 700)
         .windowResizability(.contentSize)
         // 关于窗口——支持本地化，署名翻译者
         Window(LocalizationManager.shared.t("common.about"), id: "about") {
@@ -63,7 +64,7 @@ struct AboutView: View {
             // 渐变横幅
             ZStack {
                 LinearGradient(
-                    colors: [.blue, .teal, .cyan],
+                    colors: [TrackWeightTheme.blue, TrackWeightTheme.cyan, TrackWeightTheme.violet],
                     startPoint: .topLeading,
                     endPoint: .bottomTrailing
                 )

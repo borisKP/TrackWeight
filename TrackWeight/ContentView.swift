@@ -40,6 +40,7 @@ struct ContentView: View {
                     .tag(2)
             }
             .frame(minWidth: 700, minHeight: 620)
+            .tint(TrackWeightTheme.cyan)
         }
     }
 }

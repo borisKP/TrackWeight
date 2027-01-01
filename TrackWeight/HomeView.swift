@@ -10,131 +10,110 @@ struct HomeView: View {
     let onBegin: () -> Void
 
     var body: some View {
-        VStack(spacing: 0) {
-            // 顶部语言切换——首页即可见，无需进入设置
-            HStack {
-                Spacer()
-                Menu {
-                    Picker("", selection: $loc.language) {
-                        ForEach(AppLanguage.allCases) { lang in
-                            Text(lang.displayName).tag(lang)
-                        }
-                    }
-                    .pickerStyle(.inline)
-                } label: {
-                    HStack(spacing: 6) {
-                        Image(systemName: "globe")
-                        Text(loc.currentDisplayName)
-                    }
-                    .font(.system(size: 13, weight: .medium))
-                    .foregroundColor(.secondary)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
-                    .background(
-                        Capsule().fill(Color.secondary.opacity(0.1))
-                    )
-                }
-                .menuStyle(.borderlessButton)
-                .fixedSize()
-            }
-            .padding(.horizontal, 24)
-            .padding(.top, 14)
-
-            // 主体内容用 ScrollView 包裹，保证任何窗口高度下「开始」按钮都可见
+        TechBackground {
             ScrollView {
-                VStack(spacing: 26) {
-                    // Title section
-                    VStack(spacing: 12) {
-                        Image(systemName: "scalemass")
-                            .font(.system(size: 66, weight: .ultraLight))
-                            .foregroundStyle(Color.blue)
+                VStack(spacing: 24) {
+                    HStack {
+                        SignalBadge(title: "Force Touch", isActive: true)
+                        Spacer()
+                        Menu {
+                            ForEach(AppLanguage.allCases) { lang in
+                                Button {
+                                    loc.language = lang
+                                } label: {
+                                    HStack {
+                                        Text(lang.localizedDisplayName(using: loc))
+                                        if loc.language == lang {
+                                            Spacer()
+                                            Image(systemName: "checkmark")
+                                        }
+                                    }
+                                }
+                            }
+                        } label: {
+                            Label(loc.currentDisplayName, systemImage: "globe")
+                                .font(.system(size: 12, weight: .medium))
+                                .foregroundStyle(.secondary)
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 8)
+                                .background(.thinMaterial, in: Capsule())
+                        }
+                        .menuStyle(.borderlessButton)
+                        .fixedSize()
+                    }
+
+                    VStack(spacing: 16) {
+                        ZStack {
+                            Circle()
+                                .fill(TrackWeightTheme.accentGradient)
+                                .frame(width: 116, height: 116)
+                                .blur(radius: 18)
+                                .opacity(0.55)
+                            Circle()
+                                .fill(.ultraThinMaterial)
+                                .frame(width: 94, height: 94)
+                                .overlay(Circle().stroke(TrackWeightTheme.cyan.opacity(0.55), lineWidth: 1))
+                            Image(systemName: "scalemass.fill")
+                                .font(.system(size: 42, weight: .light))
+                                .foregroundStyle(TrackWeightTheme.accentGradient)
+                        }
 
                         Text("TrackWeight")
-                            .font(.system(size: 40, weight: .bold, design: .rounded))
-                            .foregroundStyle(
-                                LinearGradient(
-                                    colors: [.blue, .teal, .cyan],
-                                    startPoint: .leading,
-                                    endPoint: .trailing
-                                )
-                            )
-                    }
-                    .padding(.top, 8)
+                            .font(.system(size: 42, weight: .bold, design: .rounded))
+                            .foregroundStyle(TrackWeightTheme.accentGradient)
 
-                    // Description section
-                    VStack(spacing: 16) {
                         Text(loc.t("home.tagline"))
-                            .font(.system(size: 17, weight: .semibold, design: .rounded))
-                            .foregroundStyle(Color.primary)
+                            .font(.system(size: 15, weight: .medium))
+                            .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
                             .fixedSize(horizontal: false, vertical: true)
                             .frame(maxWidth: 560)
-
-                        // Limitations section
-                        VStack(spacing: 12) {
-                            Text(loc.t("home.importantLimitations"))
-                                .font(.system(size: 15, weight: .semibold))
-                                .foregroundStyle(Color.orange)
-
-                            VStack(spacing: 8) {
-                                LimitationRow(
-                                    icon: "hand.point.up.left",
-                                    text: loc.t("home.limit1")
-                                )
-                                LimitationRow(
-                                    icon: "chart.line.downtrend.xyaxis",
-                                    text: loc.t("home.limit2")
-                                )
-                                LimitationRow(
-                                    icon: "cube.fill",
-                                    text: loc.t("home.limit3")
-                                )
-                            }
-                        }
-                        .padding(.horizontal, 24)
-                        .padding(.vertical, 18)
-                        .background(
-                            RoundedRectangle(cornerRadius: 15)
-                                .foregroundColor(Color.orange.opacity(0.05))
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: 15)
-                                        .stroke(Color.orange.opacity(0.2), lineWidth: 1)
-                                )
-                        )
-                        .frame(maxWidth: 500)
-
-                        // 最大重量警告
-                        WarningBanner(text: loc.t("warning.maxWeight"))
-                            .frame(maxWidth: 500)
                     }
 
-                    // Begin button
+                    GlassPanel(padding: 18) {
+                        VStack(alignment: .leading, spacing: 12) {
+                            HStack {
+                                Label(loc.t("home.importantLimitations"), systemImage: "waveform.path.ecg")
+                                    .font(.system(size: 13, weight: .bold, design: .rounded))
+                                    .foregroundStyle(TrackWeightTheme.warning)
+                                Spacer()
+                                Text("3.5 kg")
+                                    .font(.system(size: 11, weight: .bold, design: .monospaced))
+                                    .foregroundStyle(TrackWeightTheme.warning)
+                            }
+
+                            VStack(spacing: 8) {
+                                LimitationRow(icon: "hand.point.up.left", text: loc.t("home.limit1"))
+                                LimitationRow(icon: "chart.line.downtrend.xyaxis", text: loc.t("home.limit2"))
+                                LimitationRow(icon: "cube.fill", text: loc.t("home.limit3"))
+                            }
+                        }
+                    }
+                    .frame(maxWidth: 560)
+
+                    WarningBanner(text: loc.t("warning.maxWeight"))
+
                     Button(action: onBegin) {
                         HStack(spacing: 10) {
                             Text(loc.t("common.begin"))
-                                .font(.system(size: 18, weight: .semibold))
-                            Image(systemName: "arrow.right")
-                                .font(.system(size: 16, weight: .semibold))
+                            Image(systemName: "arrow.up.right")
                         }
-                        .foregroundStyle(Color.white)
-                        .frame(width: 140, height: 50)
-                        .background(
-                            RoundedRectangle(cornerRadius: 25)
-                                .fill(
-                                    LinearGradient(
-                                        colors: [.blue, .teal],
-                                        startPoint: .leading,
-                                        endPoint: .trailing
-                                    )
-                                )
-                                .shadow(color: .blue.opacity(0.3), radius: 10, x: 0, y: 5)
-                        )
+                        .font(.system(size: 16, weight: .bold, design: .rounded))
+                        .foregroundStyle(.white)
+                        .frame(width: 190, height: 52)
+                        .background(TrackWeightTheme.accentGradient, in: Capsule())
+                        .overlay(Capsule().stroke(.white.opacity(0.25), lineWidth: 1))
+                        .shadow(color: TrackWeightTheme.blue.opacity(0.38), radius: 18, y: 8)
                     }
                     .buttonStyle(.plain)
-                    .padding(.bottom, 10)
+                    .keyboardShortcut(.defaultAction)
+                    .padding(.bottom, 12)
                 }
+                .frame(maxWidth: 680)
                 .frame(maxWidth: .infinity)
-                .padding(.horizontal, 40)
+                .padding(.horizontal, 32)
+                .padding(.top, 12)
+                .padding(.bottom, 24)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -146,18 +125,16 @@ struct LimitationRow: View {
     let text: String
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 11) {
             Image(systemName: icon)
-                .font(.system(size: 14, weight: .medium))
-                .foregroundStyle(Color.orange)
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(TrackWeightTheme.warning)
                 .frame(width: 20)
-
             Text(text)
-                .font(.system(size: 14, weight: .medium))
-                .foregroundStyle(Color.secondary)
+                .font(.system(size: 12, weight: .medium))
+                .foregroundStyle(.secondary)
                 .multilineTextAlignment(.leading)
-
-            Spacer()
+            Spacer(minLength: 0)
         }
     }
 }

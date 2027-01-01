@@ -24,6 +24,7 @@
 		93A095122E33359600E1E1D1 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93A095112E33359600E1E1D1 /* SettingsView.swift */; };
 		93A095162E33624200E1E1D1 /* OpenMultitouchSupport in Frameworks */ = {isa = PBXBuildFile; productRef = 93A095152E33624200E1E1D1 /* OpenMultitouchSupport */; };
 		93ABD0212E2E01E200668D4F /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93ABD0202E2E01E200668D4F /* HomeView.swift */; };
+		A10000000000000000000001 /* VisualStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000002 /* VisualStyle.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -45,6 +46,7 @@
 		77292AA72B931E06001CA3F6 /* ScaleViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScaleViewModel.swift; sourceTree = "<group>"; };
 		93A095112E33359600E1E1D1 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		93ABD0202E2E01E200668D4F /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		A10000000000000000000002 /* VisualStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisualStyle.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -88,6 +90,7 @@
 				93ABD0202E2E01E200668D4F /* HomeView.swift */,
 				77292A9F2B931E02001CA3F6 /* WeighingViewModel.swift */,
 				93A095112E33359600E1E1D1 /* SettingsView.swift */,
+				A10000000000000000000002 /* VisualStyle.swift */,
 				A1B2C3D4E5F7000000000002 /* LocalizationManager.swift */,
 				B1C2D3E40000000000000022 /* WeightUnitManager.swift */,
 				C1D2E3F40000000000000032 /* WarningBanner.swift */,
@@ -202,6 +205,7 @@
 				77292AA42B931E05001CA3F6 /* ScaleView.swift in Sources */,
 				77292AA62B931E06001CA3F6 /* ScaleViewModel.swift in Sources */,
 				93A095122E33359600E1E1D1 /* SettingsView.swift in Sources */,
+				A10000000000000000000001 /* VisualStyle.swift in Sources */,
 				A1B2C3D4E5F7000000000001 /* LocalizationManager.swift in Sources */,
 				B1C2D3E40000000000000021 /* WeightUnitManager.swift in Sources */,
 				C1D2E3F40000000000000031 /* WarningBanner.swift in Sources */,
@@ -355,7 +359,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.1;
+				MARKETING_VERSION = 1.2;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.krishkrosh.trackweight;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -386,7 +390,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.1;
+				MARKETING_VERSION = 1.2;
 				ONLY_ACTIVE_ARCH = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = com.krishkrosh.trackweight;
 				PRODUCT_NAME = "$(TARGET_NAME)";

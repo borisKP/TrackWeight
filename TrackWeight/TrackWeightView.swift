@@ -11,7 +11,8 @@ struct TrackWeightView: View {
     @StateObject private var viewModel = WeighingViewModel()
 
     var body: some View {
-        VStack(spacing: 20) {
+        TechBackground {
+            VStack(spacing: 20) {
             // 引导模式警告：左右居中、宽度贴合文字，不用铺满窗口的宽黄框
             WarningBanner(text: loc.t("warning.maxWeight"))
                 .frame(maxWidth: .infinity)
@@ -49,9 +50,20 @@ struct TrackWeightView: View {
                 }
             }
         }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(.windowBackgroundColor))
         .animation(.easeInOut(duration: 0.6), value: viewModel.state)
+        .onChange(of: viewModel.state) { state in
+            switch state {
+            case .waitingForFinger, .waitingForItem, .weighing:
+                TrackWeightSound.play(.touchStart)
+            case .result:
+                TrackWeightSound.play(.zero)
+            case .welcome:
+                break
+            }
+        }
     }
 }
 
